@@ -312,11 +312,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--red-soft);box-shadow:
     };
 
     go.disabled = true; go.textContent = "Sending...";
+    var ctl = (window.AbortController ? new AbortController() : null);
+    var timer = setTimeout(function(){ if(ctl){ ctl.abort(); } }, 20000);
     fetch("https://formsubmit.co/ajax/" + TO, {
       method: "POST",
       headers: {"Content-Type":"application/json","Accept":"application/json"},
-      body: JSON.stringify(payload)
-    }).then(function(r){
+      body: JSON.stringify(payload),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function(r){ clearTimeout(timer); return r; }).then(function(r){
       return r.json().then(function(j){ return {ok:r.ok, j:j}; });
     }).then(function(res){
       if(res.ok && (res.j.success === "true" || res.j.success === true)){
