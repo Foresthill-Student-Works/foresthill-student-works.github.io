@@ -313,7 +313,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red-soft);box-shadow:
 
     go.disabled = true; go.textContent = "Sending...";
     var ctl = (window.AbortController ? new AbortController() : null);
-    var timer = setTimeout(function(){ if(ctl){ ctl.abort(); } }, 20000);
+    var timer = setTimeout(function(){ if(ctl){ ctl.abort(); } }, 8000);
     fetch("https://formsubmit.co/ajax/" + TO, {
       method: "POST",
       headers: {"Content-Type":"application/json","Accept":"application/json"},
@@ -329,8 +329,18 @@ input:focus,select:focus,textarea:focus{border-color:var(--red-soft);box-shadow:
         window.scrollTo({top:0,behavior:"smooth"});
       } else { throw new Error("rejected"); }
     }).catch(function(){
-      go.disabled = false; go.textContent = "Send my application";
-      showBanner("That didn't send. Try again, or email us at " + TO + " or call 647-388-8488.");
+      clearTimeout(timer);
+      var nf = document.createElement("form");
+      nf.method = "POST";
+      nf.action = "https://formsubmit.co/" + TO;
+      payload["_next"] = location.origin + location.pathname.replace(/[^\/]*$/, "") + "thanks.html";
+      Object.keys(payload).forEach(function(k){
+        var i = document.createElement("input");
+        i.type = "hidden"; i.name = k; i.value = payload[k];
+        nf.appendChild(i);
+      });
+      document.body.appendChild(nf);
+      nf.submit();
     });
   });
 })();
