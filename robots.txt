@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /thanks.html
+
+# [PLACEHOLDER] Replace example.com with your real domain
+Sitemap: https://foresthill-student-works.github.io/sitemap.xml
