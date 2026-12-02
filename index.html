@@ -318,7 +318,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red-soft);box-shadow:
 
     go.disabled = true; go.textContent = "Sending...";
     var ctl = (window.AbortController ? new AbortController() : null);
-    var timer = setTimeout(function(){ if(ctl){ ctl.abort(); } }, 15000);
+    var timer = setTimeout(function(){ if(ctl){ ctl.abort(); } }, 5000);
     fetch("https://formsubmit.co/ajax/" + TO, {
       method: "POST",
       headers: {"Content-Type":"application/json","Accept":"application/json"},
