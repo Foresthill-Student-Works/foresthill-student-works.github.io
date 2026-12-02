@@ -225,7 +225,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red-soft);box-shadow:
 
 <script>
 (function(){
-  var TO = "alexander.frook@gmail.com";
+  var KEY = "90fd59b8-5dd4-4e1b-8c9a-9ea1659ea59e";
   var form = document.getElementById("apply");
   var banner = document.getElementById("banner");
   var go = document.getElementById("go");
@@ -310,24 +310,25 @@ input:focus,select:focus,textarea:focus{border-color:var(--red-soft);box-shadow:
       "Driver's licence": radio("licence"),
       "Ladders / heights": radio("heights"),
       "Anything else": val("extra") || "-",
-      "_subject": "Job application from " + name + " - " + val("phone"),
-      "_replyto": val("email"),
-      "_template": "table",
-      "_captcha": "false"
+      "subject": "Job application from " + name + " - " + val("phone"),
+      "from_name": "Foresthill Student Works crew form",
+      "replyto": val("email"),
+      "access_key": KEY
     };
 
     go.disabled = true; go.textContent = "Sending...";
     var ctl = (window.AbortController ? new AbortController() : null);
-    var timer = setTimeout(function(){ if(ctl){ ctl.abort(); } }, 5000);
-    fetch("https://formsubmit.co/ajax/" + TO, {
+    var timer = setTimeout(function(){ if(ctl){ ctl.abort(); } }, 20000);
+    fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: {"Content-Type":"application/json","Accept":"application/json"},
       body: JSON.stringify(payload),
       signal: ctl ? ctl.signal : undefined
-    }).then(function(r){ clearTimeout(timer); return r; }).then(function(r){
+    }).then(function(r){
+      clearTimeout(timer);
       return r.json().then(function(j){ return {ok:r.ok, j:j}; });
     }).then(function(res){
-      if(res.ok && (res.j.success === "true" || res.j.success === true)){
+      if(res.ok && res.j.success){
         document.getElementById("doneMsg").textContent = "Thank you for your time. I look forward to speaking with you.";
         document.getElementById("formView").style.display = "none";
         document.getElementById("doneView").style.display = "block";
@@ -335,17 +336,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--red-soft);box-shadow:
       } else { throw new Error("rejected"); }
     }).catch(function(){
       clearTimeout(timer);
-      var nf = document.createElement("form");
-      nf.method = "POST";
-      nf.action = "https://formsubmit.co/" + TO;
-      payload["_next"] = location.origin + location.pathname.replace(/[^\/]*$/, "") + "thanks.html";
-      Object.keys(payload).forEach(function(k){
-        var i = document.createElement("input");
-        i.type = "hidden"; i.name = k; i.value = payload[k];
-        nf.appendChild(i);
-      });
-      document.body.appendChild(nf);
-      nf.submit();
+      go.disabled = false; go.textContent = "Send my application";
+      showBanner("Something went wrong sending that. Please try again in a moment.");
     });
   });
 })();
