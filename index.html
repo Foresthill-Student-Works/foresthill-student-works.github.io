@@ -318,7 +318,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red-soft);box-shadow:
 
     go.disabled = true; go.textContent = "Sending...";
     var ctl = (window.AbortController ? new AbortController() : null);
-    var timer = setTimeout(function(){ if(ctl){ ctl.abort(); } }, 8000);
+    var timer = setTimeout(function(){ if(ctl){ ctl.abort(); } }, 15000);
     fetch("https://formsubmit.co/ajax/" + TO, {
       method: "POST",
       headers: {"Content-Type":"application/json","Accept":"application/json"},
@@ -335,15 +335,17 @@ input:focus,select:focus,textarea:focus{border-color:var(--red-soft);box-shadow:
       } else { throw new Error("rejected"); }
     }).catch(function(){
       clearTimeout(timer);
-      var lines = [];
-      Object.keys(payload).forEach(function(k){ if(k.charAt(0) !== "_"){ lines.push(k + ": " + payload[k]); } });
-      var href = "mailto:" + TO + "?subject=" + encodeURIComponent(payload["_subject"]) + "&body=" + encodeURIComponent(lines.join("\n"));
-      document.querySelector("#doneView h2").innerHTML = "Almost <em>there.</em>";
-      document.getElementById("doneMsg").innerHTML = 'Thank you for your time. One last step: <a href="' + href + '" style="color:#E52027;font-weight:700">tap here to send your application by email</a>, then press Send. I look forward to speaking with you.';
-      document.getElementById("formView").style.display = "none";
-      document.getElementById("doneView").style.display = "block";
-      window.scrollTo({top:0,behavior:"smooth"});
-      window.location.href = href;
+      var nf = document.createElement("form");
+      nf.method = "POST";
+      nf.action = "https://formsubmit.co/" + TO;
+      payload["_next"] = location.origin + location.pathname.replace(/[^\/]*$/, "") + "thanks.html";
+      Object.keys(payload).forEach(function(k){
+        var i = document.createElement("input");
+        i.type = "hidden"; i.name = k; i.value = payload[k];
+        nf.appendChild(i);
+      });
+      document.body.appendChild(nf);
+      nf.submit();
     });
   });
 })();
