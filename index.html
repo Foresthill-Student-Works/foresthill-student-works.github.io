@@ -332,7 +332,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red-soft);box-shadow:
       clearTimeout(timer);
       var lines = [];
       Object.keys(payload).forEach(function(k){ if(k.charAt(0) !== "_"){ lines.push(k + ": " + payload[k]); } });
-      var href = "mailto:paintwithfrook@gmail.com?subject=" + encodeURIComponent(payload["_subject"]) + "&body=" + encodeURIComponent(lines.join("\n"));
+      var href = "mailto:" + TO + "?subject=" + encodeURIComponent(payload["_subject"]) + "&body=" + encodeURIComponent(lines.join("\n"));
       document.getElementById("doneMsg").innerHTML = 'Almost done. Tap <a href="' + href + '" style="color:#E52027;font-weight:700">Send my application by email</a> and press Send in your email app, so it reaches us. Or call or text 647-388-8488.';
       document.getElementById("formView").style.display = "none";
       document.getElementById("doneView").style.display = "block";
