@@ -204,6 +204,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--red-soft);box-shadow:
           </div>
           <div class="err">Pick one.</div>
         </div>
+        <div class="field">
+          <label for="extra">Is there anything else you would like to share? <span class="opt">(optional)</span></label>
+          <textarea id="extra" name="extra" placeholder="Tell us anything you'd like us to know"></textarea>
+        </div>
       </fieldset>
 
       <div class="banner" id="banner" role="alert"></div>
@@ -305,6 +309,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red-soft);box-shadow:
       "Painting experience": radio("experience"),
       "Driver's licence": radio("licence"),
       "Ladders / heights": radio("heights"),
+      "Anything else": val("extra") || "-",
       "_subject": "Job application from " + name + " - " + val("phone"),
       "_replyto": val("email"),
       "_template": "table",
