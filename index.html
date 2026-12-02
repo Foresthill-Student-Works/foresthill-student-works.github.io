@@ -215,7 +215,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red-soft);box-shadow:
   <section class="done" id="doneView" aria-live="polite">
     <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h2>Application <em>received.</em></h2>
-    <p id="doneMsg">Thanks. We'll be in touch soon.</p>
+    <p id="doneMsg">Thank you for your time. I look forward to speaking with you.</p>
   </section>
 </main>
 
@@ -323,7 +323,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red-soft);box-shadow:
       return r.json().then(function(j){ return {ok:r.ok, j:j}; });
     }).then(function(res){
       if(res.ok && (res.j.success === "true" || res.j.success === true)){
-        document.getElementById("doneMsg").textContent = "Thanks " + name.split(/\s+/)[0] + ". We'll call or email you soon.";
+        document.getElementById("doneMsg").textContent = "Thank you for your time. I look forward to speaking with you.";
         document.getElementById("formView").style.display = "none";
         document.getElementById("doneView").style.display = "block";
         window.scrollTo({top:0,behavior:"smooth"});
@@ -333,7 +333,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--red-soft);box-shadow:
       var lines = [];
       Object.keys(payload).forEach(function(k){ if(k.charAt(0) !== "_"){ lines.push(k + ": " + payload[k]); } });
       var href = "mailto:" + TO + "?subject=" + encodeURIComponent(payload["_subject"]) + "&body=" + encodeURIComponent(lines.join("\n"));
-      document.getElementById("doneMsg").innerHTML = 'Almost done. Tap <a href="' + href + '" style="color:#E52027;font-weight:700">Send my application by email</a> and press Send in your email app, so it reaches us. Or call or text 647-388-8488.';
+      document.querySelector("#doneView h2").innerHTML = "Almost <em>there.</em>";
+      document.getElementById("doneMsg").innerHTML = 'Thank you for your time. One last step: <a href="' + href + '" style="color:#E52027;font-weight:700">tap here to send your application by email</a>, then press Send. I look forward to speaking with you.';
       document.getElementById("formView").style.display = "none";
       document.getElementById("doneView").style.display = "block";
       window.scrollTo({top:0,behavior:"smooth"});
